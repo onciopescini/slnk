@@ -1,0 +1,30 @@
+{
+  "name": "slnk",
+  "version": "1.0.0",
+  "description": "Self-hosted short links with first-party analytics, hand-rolled QR/PNG generation, and a zero-dependency Node.js 22+ runtime.",
+  "license": "MIT",
+  "author": "Alfonso Pescini",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/onciopescini/slnk.git"
+  },
+  "keywords": [
+    "url-shortener",
+    "short-links",
+    "zero-dependencies",
+    "nodejs",
+    "sqlite",
+    "qr-code",
+    "self-hosted",
+    "privacy-analytics"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node --no-warnings server.mjs",
+    "dev": "node --no-warnings --watch server.mjs",
+    "test": "node --no-warnings --test test/util.test.mjs test/db.test.mjs test/qr.test.mjs test/server.test.mjs"
+  }
+}
