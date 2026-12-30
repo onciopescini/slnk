@@ -53,6 +53,7 @@ before(async () => {
     env: { ...process.env, PORT: String(PORT), ADMIN_PASSWORD: PASSWORD, DATA_DIR: dataDir },
     stdio: ['ignore', 'pipe', 'pipe']
   });
+  child.stdout.resume();
   child.stderr.on('data', (chunk) => {
     stderr += chunk.toString();
   });
@@ -69,7 +70,11 @@ before(async () => {
 
 after(async () => {
   if (child) {
-    spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+    if (process.platform === 'win32') {
+      spawnSync('taskkill', ['/PID', String(child.pid), '/T', '/F'], { stdio: 'ignore' });
+    } else {
+      child.kill('SIGKILL');
+    }
     await new Promise((resolve) => setTimeout(resolve, 300));
   }
   if (dataDir) {
